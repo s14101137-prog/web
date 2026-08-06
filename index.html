@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羅道玄 | 個人簡介</title>
+    <style>
+        /* 預設主題：Cyber Neon (深色模式) */
+        :root {
+            --color-bg: #362F4F;              
+            --color-surface: rgba(91, 35, 255, 0.15); 
+            --color-brand: #E4FF30;           
+            --color-accent: #008BFF;          
+            --color-secondary: #5B23FF;       
+            --color-text-primary: #FFFFFF;    
+            --color-text-secondary: #B4A0E0;  
+            --card-border: rgba(180, 160, 224, 0.1);
+            
+            --shadow-default: 0 8px 32px rgba(0, 0, 0, 0.4); 
+            --shadow-glow: 0 0 20px rgba(0, 139, 255, 0.4); 
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* 淺色模式變數覆寫 (Light Mode) */
+        body.light-mode {
+            --color-bg: #F4F6F9;              
+            --color-surface: #FFFFFF; 
+            --color-brand: #008BFF; /* 淺色模式下，主色改為藍色以維持對比 */          
+            --color-accent: #5B23FF;          
+            --color-secondary: #FF2A6D;       
+            --color-text-primary: #1A1A2E;    
+            --color-text-secondary: #64748B;  
+            --card-border: rgba(0, 0, 0, 0.05);
+            
+            --shadow-default: 0 8px 30px rgba(0, 0, 0, 0.05); 
+            --shadow-glow: 0 10px 25px rgba(0, 139, 255, 0.2); 
+        }
+
+        /* 基礎設定 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, 'Noto Sans TC', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* 右上角主題切換按鈕 */
+        .theme-toggle {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--color-surface);
+            color: var(--color-text-primary);
+            border: 1px solid var(--card-border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            box-shadow: var(--shadow-default);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            border-color: var(--color-brand);
+            color: var(--color-brand);
+        }
+
+        /* 容器限制最大寬度，確保大螢幕閱讀體驗 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 5rem 2rem 4rem; /* 上方留空間給按鈕 */
+        }
+
+        /* 頁首：自我介紹區塊 */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        /* 打字機標題容器 */
+        .title-container {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--color-text-primary);
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(228, 255, 48, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 4rem;
+        }
+
+        /* 打字機游標閃爍動畫 */
+        .cursor {
+            display: inline-block;
+            width: 4px;
+            height: 2.5rem;
+            background-color: var(--color-brand);
+            margin-left: 8px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        header p.subtitle {
+            font-size: 1.2rem;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 專長區塊：使用 CSS Grid 實作 RWD */
+        .skills-section {
+            margin-bottom: 4rem;
+        }
+
+        .skills-section h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--color-brand);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.4s ease;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* 卡片 UI 設計 */
+        .card {
+            background: var(--color-surface);
+            padding: 2.5rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow-default);
+            transition: var(--transition);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-glow);
+            border-color: var(--color-accent);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--color-text-primary);
+        }
+
+        .card p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* 聯絡方式區塊 */
+        .contact-section {
+            text-align: center;
+            background: var(--color-surface);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-default);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-section h2 {
+            margin-bottom: 1rem;
+            color: var(--color-brand);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-info a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .contact-info a:hover {
+            color: var(--color-brand);
+        }
+
+        /* 頁尾 */
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* RWD 微調 */
+        @media (max-width: 600px) {
+            .container {
+                padding: 4rem 1.5rem 2rem;
+            }
+            .title-container {
+                font-size: 2.2rem;
+            }
+            .cursor {
+                height: 2rem;
+            }
+            header p.subtitle {
+                font-size: 1rem;
+            }
+            .theme-toggle {
+                top: 1rem;
+                right: 1rem;
+                font-size: 0.8rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 切換主題按鈕 -->
+    <button class="theme-toggle" id="themeBtn">☀️ 淺色模式</button>
+
+    <div class="container">
+        
+        <!-- 關於我 / 頁首 -->
+        <header>
+            <div class="title-container">
+                <span id="typewriter-text"></span><span class="cursor"></span>
+            </div>
+            <p class="subtitle">
+                你好！我是羅道玄。我是一個熱愛生活與學習的人，喜歡在不同領域中探索新事物。保持好奇心與行動力，是我面對每一天的態度。
+            </p>
+        </header>
+
+        <!-- 專長卡片區塊 -->
+        <section class="skills-section">
+            <h2>我的專長與興趣</h2>
+            <div class="skills-grid">
+                
+                <div class="card">
+                    <div class="card-icon">🏃‍♂️</div>
+                    <h3>運動</h3>
+                    <p>熱愛各項體育活動，透過運動保持充沛的體力與清晰的頭腦，並享受突破自我極限的過程。</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💻</div>
+                    <h3>玩電腦</h3>
+                    <p>對數位世界充滿熱情，無論是遊戲探索、軟體應用還是研究最新科技趨勢，都能讓我沉浸其中。</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>讀書</h3>
+                    <p>享受閱讀帶來的寧靜，喜歡從文字中汲取不同領域的知識與觀點，持續擴充自己的思維維度。</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 聯絡方式區塊 -->
+        <section class="contact-section">
+            <h2>聯絡方式</h2>
+            <p style="color: var(--color-text-secondary);">期待與您的交流與合作，歡迎透過以下方式聯繫我：</p>
+            <div class="contact-info">
+                <span>Email: <a href="mailto:hello@example.com">hello@example.com</a></span>
+                <span>Phone: <a href="tel:+886912345678">+886 912 345 678</a></span>
+                <span>Social: <a href="#">Instagram</a> | <a href="#">LinkedIn</a></span>
+            </div>
+        </section>
+
+        <!-- 頁尾 -->
+        <footer>
+            <p>&copy; 2026 羅道玄. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript 邏輯區塊 -->
+    <script>
+        // --- 深淺色模式切換邏輯 ---
+        const themeBtn = document.getElementById('themeBtn');
+        const body = document.body;
+
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            
+            // 判斷目前是否為淺色模式，切換按鈕文字
+            if (body.classList.contains('light-mode')) {
+                themeBtn.textContent = '🌙 深色模式';
+            } else {
+                themeBtn.textContent = '☀️ 淺色模式';
+            }
+        });
+
+        // --- 動態打字機邏輯 ---
+        const textElement = document.getElementById('typewriter-text');
+        const nameToType = "羅道玄";
+        let index = 0;
+
+        function typeWriter() {
+            // 每次增加一個字元
+            if (index < nameToType.length) {
+                textElement.textContent += nameToType.charAt(index);
+                index++;
+                // 設定下一個字出現的延遲時間 (毫秒)
+                setTimeout(typeWriter, 250);
+            }
+        }
+
+        // 網頁載入後，延遲 0.5 秒開始打字動畫
+        setTimeout(typeWriter, 500);
+    </script>
+</body>
+</html>
